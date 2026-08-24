@@ -1,0 +1,21 @@
+diff --git a/src/app.py b/src/app.py
+index 1111111..2222222 100644
+--- a/src/app.py
++++ b/src/app.py
+@@ -1,4 +1,5 @@
+ def greet(name):
+-    return "Hello " + name
++    if not name:
++        return "Hello"
++    return f"Hello {name}"
+ # output
+-print(greet("world"))
++print(greet("Earth"))
+diff --git a/docs/old.md b/docs/new.md
+similarity index 100%
+rename from docs/old.md
+rename to docs/new.md
+diff --git a/assets/logo.bin b/assets/logo.bin
+new file mode 100644
+index 0000000..3333333
+Binary files /dev/null and b/assets/logo.bin differ

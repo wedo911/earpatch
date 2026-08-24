@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:earpatch:schema:patch:v1",
+  "title": "EarPatch patch v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "summary", "files"],
+  "properties": {
+    "schema": { "const": "earpatch.patch.v1" },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["files", "additions", "deletions"],
+      "properties": {
+        "files": { "type": "integer", "minimum": 0 },
+        "additions": { "type": "integer", "minimum": 0 },
+        "deletions": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/file" }
+    }
+  },
+  "$defs": {
+    "nullablePath": { "type": ["string", "null"] },
+    "lineNumber": { "type": ["integer", "null"], "minimum": 0 },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "content", "old_line", "new_line"],
+      "properties": {
+        "kind": {
+          "enum": ["context", "addition", "deletion", "meta"]
+        },
+        "content": { "type": "string" },
+        "old_line": { "$ref": "#/$defs/lineNumber" },
+        "new_line": { "$ref": "#/$defs/lineNumber" }
+      }
+    },
+    "hunk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "old_start",
+        "old_count",
+        "new_start",
+        "new_count",
+        "section",
+        "lines"
+      ],
+      "properties": {
+        "old_start": { "type": "integer", "minimum": 0 },
+        "old_count": { "type": "integer", "minimum": 0 },
+        "new_start": { "type": "integer", "minimum": 0 },
+        "new_count": { "type": "integer", "minimum": 0 },
+        "section": { "type": "string" },
+        "lines": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/line" }
+        }
+      }
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "old_path",
+        "new_path",
+        "display_path",
+        "status",
+        "binary",
+        "additions",
+        "deletions",
+        "metadata",
+        "hunks"
+      ],
+      "properties": {
+        "old_path": { "$ref": "#/$defs/nullablePath" },
+        "new_path": { "$ref": "#/$defs/nullablePath" },
+        "display_path": { "type": "string" },
+        "status": { "enum": ["modified", "added", "deleted", "renamed"] },
+        "binary": { "type": "boolean" },
+        "additions": { "type": "integer", "minimum": 0 },
+        "deletions": { "type": "integer", "minimum": 0 },
+        "metadata": { "type": "array", "items": { "type": "string" } },
+        "hunks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/hunk" }
+        }
+      }
+    }
+  }
+}
